@@ -1,0 +1,2 @@
+/Users/het/StudioProjects/E- Commerce/ecommerce_admin_app/android/app/.cxx/Debug/1z6p5b32/armeabi-v7a/CMakeFiles/edit_cache.dir
+/Users/het/StudioProjects/E- Commerce/ecommerce_admin_app/android/app/.cxx/Debug/1z6p5b32/armeabi-v7a/CMakeFiles/rebuild_cache.dir

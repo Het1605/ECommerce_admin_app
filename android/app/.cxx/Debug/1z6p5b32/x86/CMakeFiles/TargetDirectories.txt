@@ -1,0 +1,2 @@
+/Users/het/StudioProjects/E- Commerce/ecommerce_admin_app/android/app/.cxx/Debug/1z6p5b32/x86/CMakeFiles/edit_cache.dir
+/Users/het/StudioProjects/E- Commerce/ecommerce_admin_app/android/app/.cxx/Debug/1z6p5b32/x86/CMakeFiles/rebuild_cache.dir

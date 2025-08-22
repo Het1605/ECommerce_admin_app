@@ -1,6 +1,8 @@
 import 'package:ecommerce_admin_app/container/home_button.dart';
 import 'package:ecommerce_admin_app/controllers/auth_service.dart';
+import 'package:ecommerce_admin_app/providers/admin_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../container/dashboard_text.dart';
 
@@ -18,8 +20,11 @@ class _AdminHomeState extends State<AdminHome> {
       appBar: AppBar(
         title: Text('Admin Dashboard'),
         actions: [
-          IconButton(onPressed: (){
-            AuthService().logout();
+          IconButton(onPressed: () async{
+
+            Provider.of<AdminProvider>(context,listen: false).cancelProvider();
+
+            await AuthService().logout();
             Navigator.pushNamedAndRemoveUntil(context, "/login", (context)=>false);
           }, icon: Icon(Icons.logout))
         ],
@@ -29,26 +34,32 @@ class _AdminHomeState extends State<AdminHome> {
         child: Column(
           children: [
             Container(
-              height: 235,
+              height: 260,
               padding: EdgeInsets.all(12),
                 margin: EdgeInsets.only(left: 10, right: 10, bottom: 10),
                 decoration: BoxDecoration(color: Colors.deepPurple.shade100, borderRadius: BorderRadius.circular(10)),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    DashboardText(keywors: "Total products", value: "100",),
-                    DashboardText(keywors: "Total products", value: "100",),
-                    DashboardText(keywors: "Total products", value: "100",),
-                    DashboardText(keywors: "Total products", value: "100",),
-                    DashboardText(keywors: "Total products", value: "100",),
-        
-                  ],
+                child: Consumer<AdminProvider>(
+                  builder: (context,value,child) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      DashboardText(keywors: "Total Categories", value: "${value.categories.length}",),
+                      DashboardText(keywors: "Total Products", value: "${value.products.length}",),
+                      DashboardText(keywors: "Total Orders", value: "${value.totalOrders}",),
+                      DashboardText(keywors: "Order Not Shipped yet", value: "${value.orderPendingProcess}",),
+                      DashboardText(keywors: "Order Shipped", value: "${value.ordersOnTheWay}",),
+                      DashboardText(keywors: "Total Delivered", value: "${value.ordersDelivered}",),
+                      DashboardText(keywors: "Total Cancelled", value: "${value.ordersCancelled}",),
+
+                    ],
+                  ),
                 )),
             
             Row(
               children: [
-                HomeButton(onTap: (){} , name: "Orders"),
+                HomeButton(onTap: (){
+                  Navigator.pushNamed(context, "/orders");
+                } , name: "Orders"),
                 HomeButton(onTap: (){
                   Navigator.pushNamed(context, "/products");
                 } , name: "Products"),
